@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nassu Hotel — Est. 1970 | Lodhran</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #c8102e;
+  --dark-red: #8b0a1e;
+  --deeper-red: #5c0512;
+  --gold: #d4a017;
+  --gold-light: #f0c040;
+  --dark: #1a0500;
+  --cream: #fff9f4;
+  --white: #ffffff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--dark); }
+
+/* NAV */
+header {
+  background:var(--deeper-red);
+  position:sticky; top:0; z-index:900;
+  box-shadow:0 2px 20px rgba(0,0,0,0.4);
+}
+.nav-wrap {
+  max-width:1280px; margin:auto;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem; height:76px;
+}
+.logo { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.logo-icon { font-size:2.2rem; }
+.logo-text h1 { font-family:'Playfair Display',serif; color:var(--white); font-size:1.6rem; line-height:1; }
+.logo-text span { color:var(--gold); font-size:0.68rem; letter-spacing:2.5px; font-weight:600; text-transform:uppercase; }
+nav { display:flex; gap:4px; align-items:center; }
+nav a {
+  color:rgba(255,255,255,0.82); text-decoration:none;
+  padding:8px 18px; border-radius:20px; font-size:0.82rem;
+  font-weight:600; letter-spacing:0.5px; transition:all .2s;
+}
+nav a:hover { background:var(--gold); color:var(--dark); }
+.nav-cart {
+  background:var(--gold); color:var(--dark) !important;
+  padding:9px 22px !important; border-radius:20px;
+  font-weight:700 !important;
+}
+.nav-cart:hover { background:var(--gold-light) !important; }
+
+/* ADMIN BUTTON */
+.nav-admin {
+  background:#e67e22 !important; color:white !important;
+  padding:9px 22px !important; border-radius:20px; font-weight:700 !important;
+  cursor:pointer; border:none; transition:all .2s; text-decoration:none;
+}
+.nav-admin:hover { background:#d35400 !important; }
+
+/* ADMIN PANEL STYLES */
+.admin-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:1000; display:none; overflow-y:auto; padding:2rem 1rem; }
+.admin-overlay.show { display:block; }
+.admin-box { max-width:1200px; margin:0 auto; background:white; border-radius:12px; padding:2rem; }
+.admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; border-bottom:2px solid #eee; padding-bottom:1rem; }
+.admin-title { font-size:1.6rem; font-weight:700; color:#e67e22; }
+.admin-btn-close { background:none; border:none; font-size:2rem; cursor:pointer; color:#999; }
+.admin-tabs { display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+.admin-tab { padding:10px 20px; border:2px solid #ddd; border-radius:6px; background:none; cursor:pointer; font-weight:600; transition:all .2s; }
+.admin-tab.active { border-color:#e67e22; background:#e67e22; color:white; }
+.admin-sec { display:none; }
+.admin-sec.show { display:block; }
+
+/* EDIT PRODUCTS */
+.products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+.prod-card { background:#f9f9f9; border:2px solid #eee; border-radius:8px; padding:1rem; }
+.prod-img { width:100%; height:160px; object-fit:cover; border-radius:6px; margin-bottom:1rem; cursor:pointer; display:block; }
+.prod-label { font-size:0.7rem; font-weight:700; color:#999; text-transform:uppercase; margin-bottom:0.3rem; margin-top:0.5rem; }
+.prod-input { width:100%; padding:6px; border:1px solid #ddd; border-radius:4px; font-size:0.85rem; margin-bottom:0.8rem; font-family:inherit; }
+.prod-input:focus { outline:none; border-color:#e67e22; box-shadow:0 0 0 2px rgba(230,126,34,0.1); }
+.prod-btns { display:flex; gap:0.5rem; margin-top:1rem; }
+.btn-del { flex:1; background:#e74c3c; color:white; padding:6px; border:none; border-radius:4px; font-weight:600; font-size:0.75rem; cursor:pointer; }
+.btn-del:hover { background:#c0392b; }
+
+/* ORDERS */
+.orders-box { display:grid; gap:1rem; }
+.order-item { background:#f9f9f9; border-left:4px solid #e67e22; padding:1rem; border-radius:6px; }
+.order-id-status { display:flex; justify-content:space-between; align-items:start; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid #eee; }
+.order-num { font-weight:700; color:var(--red); background:rgba(200,16,46,0.1); padding:3px 10px; border-radius:3px; font-size:0.85rem; }
+.order-stat { font-size:0.7rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:12px; }
+.stat-pending { background:#fff3cd; color:#856404; }
+.stat-confirmed { background:#d1ecf1; color:#0c5460; }
+.stat-delivered { background:#d4edda; color:#155724; }
+.stat-cancelled { background:#f8d7da; color:#721c24; }
+.order-info { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:0.8rem; margin-bottom:1rem; }
+.info-box { background:white; padding:0.6rem; border-radius:4px; }
+.info-lbl { font-size:0.65rem; color:#999; font-weight:700; text-transform:uppercase; }
+.info-val { font-weight:700; margin-top:0.2rem; font-size:0.9rem; }
+.order-items-list { background:white; padding:0.8rem; border-radius:4px; margin-bottom:1rem; font-size:0.85rem; }
+.item-line { display:flex; justify-content:space-between; padding:0.3rem 0; border-bottom:1px solid #f0f0f0; }
+.item-line:last-child { border:none; }
+.order-acts { display:flex; gap:0.5rem; }
+.act-btn { flex:1; padding:6px; border:none; border-radius:4px; font-weight:600; font-size:0.7rem; cursor:pointer; text-transform:uppercase; }
+.btn-conf { background:#3498db; color:white; }
+.btn-conf:hover { background:#2980b9; }
+.btn-delv { background:#27ae60; color:white; }
+.btn-delv:hover { background:#229954; }
+.btn-canc { background:#e74c3c; color:white; }
+.btn-canc:hover { background:#c0392b; }
+.no-orders { text-align:center; padding:2rem; color:#999; }
+
+/* STATS */
+.stats-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; }
+.stat-card { padding:1.5rem; border-radius:8px; color:white; text-align:center; }
+.stat-num { font-size:2rem; font-weight:700; }
+.stat-lbl { font-size:0.8rem; margin-top:0.5rem; }
+
+@media(max-width:768px) {
+  .products-grid { grid-template-columns:1fr; }
+  .order-info { grid-template-columns:1fr; }
+}
+
+
+/* HERO */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden; text-align:center;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=1600') center/cover no-repeat;
+}
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(160deg,rgba(92,5,18,0.93) 0%,rgba(26,5,0,0.87) 60%,rgba(92,5,18,0.9) 100%);
+}
+.hero-content { position:relative; z-index:2; padding:2rem; max-width:800px; }
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(212,160,23,0.15); border:1px solid rgba(212,160,23,0.5);
+  color:var(--gold); padding:7px 22px; border-radius:30px;
+  font-size:0.72rem; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; margin-bottom:2rem;
+}
+.hero h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,8vw,5.5rem); color:var(--white);
+  line-height:1.1; margin-bottom:0.3rem;
+}
+.hero h2 span { color:var(--gold); }
+.hero-sub {
+  color:rgba(255,255,255,0.75); font-size:1rem; font-weight:400;
+  letter-spacing:1px; margin-bottom:1.5rem;
+  font-style:italic; font-family:'Lato',sans-serif;
+}
+.hero-desc {
+  color:rgba(255,255,255,0.7); font-size:0.93rem; line-height:1.8;
+  max-width:520px; margin:0 auto 2.5rem;
+}
+.hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.btn-gold {
+  background:var(--gold); color:var(--dark); border:none;
+  padding:14px 38px; border-radius:30px; font-weight:700;
+  font-size:0.9rem; cursor:pointer; text-decoration:none;
+  letter-spacing:1px; transition:all .2s;
+  box-shadow:0 4px 24px rgba(212,160,23,0.35);
+}
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+.btn-ghost {
+  background:transparent; color:var(--white);
+  border:2px solid rgba(255,255,255,0.4);
+  padding:14px 38px; border-radius:30px; font-weight:600;
+  font-size:0.9rem; cursor:pointer; text-decoration:none;
+  letter-spacing:1px; transition:all .2s;
+}
+.btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+.hero-stats {
+  position:absolute; bottom:0; left:0; right:0;
+  background:rgba(0,0,0,0.6); backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,0.08);
+  display:flex; justify-content:center; flex-wrap:wrap;
+}
+.stat-item {
+  padding:1.3rem 3rem; text-align:center;
+  border-right:1px solid rgba(255,255,255,0.1);
+}
+.stat-item:last-child { border-right:none; }
+.stat-num { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.8rem; font-weight:700; }
+.stat-lbl { color:rgba(255,255,255,0.55); font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; margin-top:2px; }
+
+/* ABOUT STRIP */
+.about-strip { background:var(--dark-red); padding:3rem 2rem; text-align:center; }
+.about-strip p {
+  max-width:700px; margin:auto;
+  color:rgba(255,255,255,0.85); font-size:1rem; line-height:1.8;
+  font-family:'Lato',sans-serif; font-weight:300;
+}
+.about-strip strong { color:var(--gold); font-weight:700; }
+
+/* SECTION */
+.section { padding:5rem 2rem; }
+.section.alt { background:var(--white); }
+.sec-label {
+  display:inline-block; background:rgba(200,16,46,0.1);
+  color:var(--red); font-size:0.68rem; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase;
+  padding:5px 16px; border-radius:20px; margin-bottom:1rem;
+}
+.sec-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.6rem); color:var(--dark);
+  margin-bottom:0.5rem; line-height:1.2;
+}
+.sec-title span { color:var(--red); }
+.sec-line {
+  width:60px; height:3px;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  border-radius:2px; margin:1rem 0 0.5rem;
+}
+.sec-sub { color:#888; font-size:0.88rem; max-width:480px; line-height:1.7; }
+.sec-center { text-align:center; margin-bottom:3rem; }
+.sec-center .sec-line { margin:1rem auto 0.5rem; }
+.sec-center .sec-sub { margin:0 auto; }
+
+/* TABS */
+.tab-row {
+  display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.tab {
+  padding:9px 22px; border-radius:22px;
+  border:1.5px solid var(--red); background:transparent;
+  color:var(--red); font-size:0.79rem; font-weight:700;
+  cursor:pointer; transition:all .2s; letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.tab.active, .tab:hover { background:var(--red); color:white; }
+
+/* MENU GRID */
+.menu-grid {
+  max-width:1260px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr));
+  gap:22px;
+}
+.food-card {
+  background:var(--white); border-radius:16px;
+  overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.07);
+  border:1px solid rgba(200,16,46,0.07);
+  transition:all .28s cubic-bezier(.4,0,.2,1);
+  display:flex; flex-direction:column;
+}
+.food-card:hover { transform:translateY(-7px); box-shadow:0 16px 40px rgba(200,16,46,0.16); }
+.card-img-wrap { position:relative; height:200px; overflow:hidden; background:#f5e8e0; }
+.card-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .4s ease; display:block; }
+.food-card:hover .card-img-wrap img { transform:scale(1.07); }
+.cat-badge {
+  position:absolute; top:12px; right:12px;
+  background:var(--red); color:white;
+  font-size:0.58rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; padding:4px 10px; border-radius:12px;
+}
+.card-body { padding:1.2rem 1.3rem 1.4rem; flex:1; display:flex; flex-direction:column; }
+.card-name {
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem; font-weight:700; color:var(--dark);
+  margin-bottom:auto; line-height:1.3; padding-bottom:0.5rem;
+}
+.card-price { font-size:1.2rem; font-weight:800; color:var(--red); margin-bottom:1rem; margin-top:0.5rem; }
+.card-price sub { font-size:0.68rem; color:#bbb; font-weight:400; vertical-align:middle; }
+.add-btn {
+  width:100%; padding:10px; border-radius:10px;
+  background:var(--red); color:white; border:none;
+  font-size:0.8rem; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; cursor:pointer; transition:all .2s;
+}
+.add-btn:hover { background:var(--dark-red); }
+
+/* CART FAB */
+.cart-fab {
+  position:fixed; bottom:2rem; right:2rem; z-index:800;
+  background:var(--red); color:white; border:none;
+  width:62px; height:62px; border-radius:50%;
+  font-size:1.6rem; cursor:pointer;
+  box-shadow:0 6px 28px rgba(200,16,46,0.5);
+  transition:all .2s; display:flex; align-items:center; justify-content:center;
+}
+.cart-fab:hover { transform:scale(1.1); background:var(--dark-red); }
+.cart-badge {
+  position:absolute; top:-5px; left:-5px;
+  background:var(--gold); color:var(--dark);
+  width:22px; height:22px; border-radius:50%;
+  font-size:0.68rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* CART DRAWER */
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; display:none; backdrop-filter:blur(4px); }
+.overlay.show { display:block; }
+.cart-drawer {
+  position:fixed; top:0; right:0; bottom:0;
+  width:min(440px,100vw); background:white; z-index:1001;
+  display:flex; flex-direction:column;
+  transform:translateX(110%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-10px 0 50px rgba(0,0,0,0.2);
+}
+.cart-drawer.show { transform:translateX(0); }
+.drawer-head {
+  background:linear-gradient(135deg,var(--deeper-red),var(--dark-red));
+  padding:1.4rem 1.5rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.drawer-head h3 { color:white; font-family:'Playfair Display',serif; font-size:1.4rem; }
+.close-btn {
+  background:rgba(255,255,255,0.15); border:none; color:white;
+  width:34px; height:34px; border-radius:50%;
+  font-size:1.1rem; cursor:pointer; transition:.2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.close-btn:hover { background:rgba(255,255,255,0.3); }
+.drawer-items { flex:1; overflow-y:auto; padding:1rem 1.2rem; }
+.empty-msg { text-align:center; padding:3rem 1rem; color:#bbb; }
+.empty-msg .e-ico { font-size:4rem; display:block; margin-bottom:1rem; }
+.empty-msg p { font-size:0.88rem; }
+.cart-row { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #f2ece6; }
+.cart-row-name { flex:1; font-size:0.85rem; font-weight:600; color:var(--dark); line-height:1.3; }
+.cart-row-price { font-size:0.85rem; font-weight:700; color:var(--red); min-width:72px; text-align:right; }
+.qty-box { display:flex; align-items:center; gap:6px; }
+.q-btn {
+  width:26px; height:26px; border-radius:50%;
+  border:1.5px solid var(--red); background:transparent;
+  color:var(--red); font-weight:700; font-size:1rem;
+  cursor:pointer; transition:.15s; display:flex; align-items:center; justify-content:center;
+}
+.q-btn:hover { background:var(--red); color:white; }
+.q-num { font-weight:700; font-size:0.85rem; min-width:16px; text-align:center; }
+.drawer-foot { padding:1.3rem 1.5rem; border-top:2px solid #f2ece6; }
+.total-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+.total-lbl { font-weight:700; font-size:1rem; }
+.total-amt { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--red); }
+.place-btn {
+  width:100%; padding:14px; border-radius:12px; border:none;
+  background:linear-gradient(135deg,var(--red),var(--dark-red));
+  color:white; font-size:0.9rem; font-weight:700;
+  letter-spacing:1px; text-transform:uppercase;
+  cursor:pointer; transition:all .2s;
+}
+.place-btn:hover { opacity:.9; transform:translateY(-1px); }
+
+/* ORDER MODAL */
+.modal-wrap {
+  position:fixed; inset:0; background:rgba(0,0,0,0.75);
+  z-index:2000; display:none; align-items:center; justify-content:center;
+  backdrop-filter:blur(6px); padding:1rem;
+}
+.modal-wrap.show { display:flex; }
+.modal-box {
+  background:white; border-radius:22px;
+  width:min(560px,100%); max-height:92vh; overflow-y:auto;
+  padding:2.5rem; animation:pop .3s ease;
+}
+@keyframes pop { from{opacity:0;transform:scale(.95)} to{opacity:1;transform:none} }
+.modal-box h3 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--dark-red); text-align:center; margin-bottom:0.3rem; }
+.m-sub { text-align:center; color:#999; font-size:0.82rem; margin-bottom:2rem; }
+.order-sum { background:#fff8f2; border-radius:12px; padding:1.2rem; margin-bottom:1.8rem; border:1px solid #f0ddd0; }
+.order-sum h4 { font-size:0.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--dark-red); margin-bottom:0.8rem; }
+.sum-row { display:flex; justify-content:space-between; font-size:0.86rem; padding:5px 0; border-bottom:1px dashed #e8d5c0; }
+.sum-row:last-of-type { border:none; }
+.sum-total { display:flex; justify-content:space-between; font-weight:800; font-size:1rem; color:var(--red); border-top:2px solid var(--red); padding-top:0.6rem; margin-top:0.3rem; }
+.fgroup { margin-bottom:1.2rem; }
+.fgroup label { display:block; font-size:0.75rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#666; margin-bottom:6px; }
+.fgroup input,.fgroup textarea,.fgroup select {
+  width:100%; padding:11px 14px; border-radius:10px;
+  border:1.5px solid #e8d8d0; font-family:'Montserrat',sans-serif;
+  font-size:0.9rem; background:#fffaf7; transition:.2s; color:var(--dark);
+}
+.fgroup input:focus,.fgroup textarea:focus,.fgroup select:focus { outline:none; border-color:var(--red); }
+.fgroup textarea { height:80px; resize:vertical; }
+.modal-row { display:flex; gap:10px; margin-top:1.5rem; }
+.m-cancel { flex:1; padding:12px; border-radius:10px; border:1.5px solid #ddd; background:transparent; font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:600; color:#999; cursor:pointer; transition:.2s; }
+.m-cancel:hover { background:#f5f5f5; }
+.m-confirm { flex:2; padding:12px; border-radius:10px; border:none; background:linear-gradient(135deg,var(--red),var(--dark-red)); color:white; font-family:'Montserrat',sans-serif; font-size:0.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:.2s; }
+.m-confirm:hover { opacity:.9; }
+
+/* SUCCESS */
+.success-box { text-align:center; padding:1rem 0; }
+.success-box .s-ico { font-size:5rem; display:block; margin-bottom:1rem; }
+.success-box h3 { color:var(--dark-red); font-size:2rem; margin-bottom:0.5rem; }
+.success-box .oid { font-size:1.5rem; font-weight:800; color:var(--red); font-family:'Playfair Display',serif; }
+.success-box p { color:#777; font-size:0.9rem; margin:0.4rem 0; }
+.done-btn { display:inline-block; margin-top:1.5rem; background:var(--gold); color:var(--dark); border:none; padding:13px 36px; border-radius:26px; font-size:0.9rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:.2s; }
+.done-btn:hover { background:var(--gold-light); }
+
+/* CONTACT */
+.contact-sec {
+  background:linear-gradient(135deg,var(--deeper-red),var(--dark-red) 50%,var(--dark) 100%);
+  padding:6rem 2rem; text-align:center;
+}
+.contact-sec .sec-label { background:rgba(212,160,23,0.15); color:var(--gold); }
+.contact-sec .sec-title { color:white; }
+.contact-sec .sec-title span { color:var(--gold); }
+.contact-sec .sec-line { margin:1rem auto 1rem; }
+.contact-sec .sec-sub { color:rgba(255,255,255,0.6); margin:0 auto 3rem; }
+.c-cards { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; max-width:900px; margin:auto; }
+.c-card { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:18px; padding:2rem 2.2rem; flex:1; min-width:190px; text-align:center; transition:all .2s; }
+.c-card:hover { background:rgba(255,255,255,0.13); transform:translateY(-5px); }
+.c-card .c-ico { font-size:2.4rem; margin-bottom:0.8rem; display:block; }
+.c-card h4 { color:var(--gold); font-size:0.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.5rem; }
+.c-card a,.c-card p { color:rgba(255,255,255,0.82); font-size:0.88rem; font-weight:500; text-decoration:none; }
+.c-card a:hover { color:var(--gold); }
+
+/* FOOTER */
+footer { background:var(--dark); padding:2rem; text-align:center; color:rgba(255,255,255,0.4); font-size:0.78rem; letter-spacing:0.5px; }
+footer strong { color:var(--gold); }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .nav-wrap { padding:0 1rem; }
+  nav a { padding:7px 10px; font-size:0.75rem; }
+  .stat-item { padding:1rem 1.5rem; }
+  .menu-grid { grid-template-columns:1fr 1fr; gap:14px; }
+}
+@media(max-width:480px) {
+  .menu-grid { grid-template-columns:1fr; }
+  .hero h2 { font-size:2.5rem; }
+}
+</style>
+<!-- FIREBASE -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, doc, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCxLEWqIj7nGnrJc_pT6loh84z3gjSHrPo",
+    authDomain: "nassu-hotal-bfdfb.firebaseapp.com",
+    projectId: "nassu-hotal-bfdfb",
+    storageBucket: "nassu-hotal-bfdfb.firebasestorage.app",
+    messagingSenderId: "711608245764",
+    appId: "1:711608245764:web:428cb07b81ffbfd8e31f51"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // ── MAKE DB GLOBALLY AVAILABLE ──
+  window._db = db;
+  window._col = collection;
+  window._addDoc = addDoc;
+  window._onSnapshot = onSnapshot;
+  window._doc = doc;
+  window._setDoc = setDoc;
+  window._deleteDoc = deleteDoc;
+  window._getDocs = getDocs;
+
+  // ── LISTEN FOR ORDERS IN REALTIME ──
+  onSnapshot(collection(db, "orders"), (snapshot) => {
+    window.adminOrders = snapshot.docs.map(d => ({ _id: d.id, ...d.data() }));
+    adminOrders = window.adminOrders;
+    if(typeof renderOrdersList === 'function') renderOrdersList();
+    if(typeof updateStatistics === 'function') updateStatistics();
+  });
+
+  // ── LISTEN FOR MENU ITEMS IN REALTIME ──
+  onSnapshot(collection(db, "menuItems"), (snapshot) => {
+    if(snapshot.empty) {
+      // First time: save default items to Firebase
+      ITEMS.forEach(item => {
+        window._addDoc(collection(db, "menuItems"), item).catch(console.error);
+      });
+      return;
+    }
+    window.ITEMS = snapshot.docs.map(d => ({ ...d.data(), _fid: d.id }));
+    if(typeof renderMenu === 'function') renderMenu('all');
+    if(typeof renderEditProducts === 'function') renderEditProducts();
+  });
+
+  window._firebaseReady = true;
+</script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#">
+      <div class="logo-icon">🔥</div>
+      <div class="logo-text">
+        <h1>Nassu Hotel</h1>
+        <span>Est. 1970 &bull; Lodhran</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-admin" onclick="openAdm()">👨‍💼 Admin</button>
+      <a href="#" class="nav-cart" onclick="openCart(event)">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Lodhran's Most Trusted Restaurant Since 1970 ⭐</div>
+    <h2>Nassu <span>Hotel</span></h2>
+    <p class="hero-sub">Authentic Pakistani Flavours — Delivered to Your Door</p>
+    <p class="hero-desc">From our tandoor to your table — over 50 years of craft, spice, and tradition. Order online and enjoy the real taste of Lodhran wherever you are.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-gold">View Our Menu ↓</a>
+      <a href="#" class="btn-ghost" onclick="openCart(event)">My Cart 🛒</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">50+</div><div class="stat-lbl">Years of Trust</div></div>
+    <div class="stat-item"><div class="stat-num">40+</div><div class="stat-lbl">Menu Items</div></div>
+    <div class="stat-item"><div class="stat-num">⭐ 4.9</div><div class="stat-lbl">Customer Rating</div></div>
+    <div class="stat-item"><div class="stat-num">~30 min</div><div class="stat-lbl">Delivery Time</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="about-strip">
+  <p>Since <strong>1970</strong>, Nassu Hotel has been serving Lodhran's most beloved Pakistani cuisine — fresh every single day. From hearty breakfast plates to sizzling BBQ, slow-cooked meat dishes, and fragrant biryani — every bite is made from <strong>authentic recipes</strong> passed down through generations. Now you can order online for <strong>fast home delivery</strong>.</p>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="sec-center">
+    <span class="sec-label">Our Menu</span>
+    <h2 class="sec-title">What Would You <span>Like Today?</span></h2>
+    <div class="sec-line"></div>
+    <p class="sec-sub">Fresh ingredients, traditional recipes — served hot and delivered fast. Drinks charge: <strong>Rs. 120/-</strong></p>
+  </div>
+  <div class="tab-row">
+    <button class="tab active" onclick="filter('all',this)">All Items</button>
+    <button class="tab" onclick="filter('breakfast',this)">Breakfast</button>
+    <button class="tab" onclick="filter('veg',this)">Veg Food</button>
+    <button class="tab" onclick="filter('bbq',this)">BBQ</button>
+    <button class="tab" onclick="filter('meat',this)">Meat Dishes</button>
+    <button class="tab" onclick="filter('rice',this)">Special Rice</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <span class="sec-label">Get In Touch</span>
+  <h2 class="sec-title">Contact <span>Us</span></h2>
+  <div class="sec-line"></div>
+  <p class="sec-sub">Call us to place an order or ask any question — we're here every day.</p>
+  <div class="c-cards">
+    <div class="c-card"><span class="c-ico">📞</span><h4>Phone</h4><a href="tel:+923017779414">+92 301-7779414</a></div>
+    <div class="c-card"><span class="c-ico">💬</span><h4>WhatsApp</h4><a href="https://wa.me/923017779414" target="_blank">Order on WhatsApp</a></div>
+    <div class="c-card"><span class="c-ico">📍</span><h4>Address</h4><p>Lodhran, Pakistan</p></div>
+    <div class="c-card"><span class="c-ico">🕐</span><h4>Open Hours</h4><p>7:00 AM – 12:00 Midnight</p></div>
+  </div>
+</section>
+
+<footer>&copy; 2025 <strong>Nassu Hotel</strong> — Established 1970, Lodhran, Pakistan. All Rights Reserved.</footer>
+
+<!-- CART FAB -->
+<button class="cart-fab" onclick="openCart(event)">
+  🛒 <span class="cart-badge" id="cartCount">0</span>
+</button>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="empty-msg"><span class="e-ico">🍽️</span><p>Your cart is empty.<br>Add items from the menu above.</p></div>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span class="total-lbl">Total Amount</span>
+      <span class="total-amt">Rs. <span id="cartTotal">0</span></span>
+    </div>
+    <button class="place-btn" onclick="openOrderModal()">Place Order →</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-wrap" id="orderModal">
+  <div class="modal-box" id="modalInner">
+    <h3>Place Your Order</h3>
+    <p class="m-sub">Fill in your details and we'll deliver right to you</p>
+    <div class="order-sum" id="orderSum"></div>
+    <div class="fgroup"><label>Full Name *</label><input type="text" id="cName" placeholder="e.g. Muhammad Ali" /></div>
+    <div class="fgroup"><label>Mobile Number *</label><input type="tel" id="cPhone" placeholder="e.g. 0300-0000000" /></div>
+    <div class="fgroup"><label>Delivery Address *</label><textarea id="cAddress" placeholder="House No., Street, Area, City"></textarea></div>
+    <div class="fgroup">
+      <label>Payment Method</label>
+      <select id="cPayment">
+        <option value="cash">Cash on Delivery</option>
+        <option value="easypaisa">EasyPaisa</option>
+        <option value="jazzcash">JazzCash</option>
+      </select>
+    </div>
+    <div class="fgroup"><label>Special Instructions (Optional)</label><textarea id="cNotes" placeholder="Less spice, extra roti, etc..."></textarea></div>
+    <div class="modal-row">
+      <button class="m-cancel" onclick="closeOrderModal()">Cancel</button>
+      <button class="m-confirm" onclick="submitOrder()">Confirm Order ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// MENU DATA — EXACT ITEMS FROM NASSU HOTEL MENU IMAGE ONLY
+// Images matched to each food type using Pexels real photos
+// ================================================================
+const ITEMS = [
+
+  // BREAKFAST (صبح کا ناشتہ)
+  {id:1,  cat:'breakfast', lbl:'Breakfast', name:'Chanay Plate',        price:100,
+   img:'https://images.pexels.com/photos/6697365/pexels-photo-6697365.jpeg?auto=compress&w=600'},
+  {id:2,  cat:'breakfast', lbl:'Breakfast', name:'Anda Plate',          price:60,
+   img:'https://images.pexels.com/photos/824635/pexels-photo-824635.jpeg?auto=compress&w=600'},
+  {id:3,  cat:'breakfast', lbl:'Breakfast', name:'Paratha',             price:60,
+   img:'https://images.pexels.com/photos/9609837/pexels-photo-9609837.jpeg?auto=compress&w=600'},
+  {id:4,  cat:'breakfast', lbl:'Breakfast', name:'Chai (Tea)',          price:70,
+   img:'https://images.pexels.com/photos/1793035/pexels-photo-1793035.jpeg?auto=compress&w=600'},
+
+  // VEGETARIAN FOOD (سبزی کا کھانا)
+  {id:5,  cat:'veg', lbl:'Veg', name:'Daal Fry',              price:220,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:6,  cat:'veg', lbl:'Veg', name:'Daal Plate',            price:180,
+   img:'https://images.pexels.com/photos/6697365/pexels-photo-6697365.jpeg?auto=compress&w=600'},
+  {id:7,  cat:'veg', lbl:'Veg', name:'Daal Khana',            price:300,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:8,  cat:'veg', lbl:'Veg', name:'Sabzi Plate',           price:180,
+   img:'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'},
+  {id:9,  cat:'veg', lbl:'Veg', name:'Lobia',                 price:180,
+   img:'https://images.pexels.com/photos/6697365/pexels-photo-6697365.jpeg?auto=compress&w=600'},
+  {id:10, cat:'veg', lbl:'Veg', name:'Karhi Pakora',          price:180,
+   img:'https://images.pexels.com/photos/9609837/pexels-photo-9609837.jpeg?auto=compress&w=600'},
+  {id:11, cat:'veg', lbl:'Veg', name:'Salad',                 price:40,
+   img:'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'},
+  {id:12, cat:'veg', lbl:'Veg', name:'Yoghurt (Dahi)',        price:70,
+   img:'https://images.pexels.com/photos/1775043/pexels-photo-1775043.jpeg?auto=compress&w=600'},
+  {id:13, cat:'veg', lbl:'Veg', name:'Special Atta Roti',     price:13,
+   img:'https://images.pexels.com/photos/9609837/pexels-photo-9609837.jpeg?auto=compress&w=600'},
+  {id:14, cat:'veg', lbl:'Veg', name:'Sarkari Atta Roti',     price:10,
+   img:'https://images.pexels.com/photos/9609837/pexels-photo-9609837.jpeg?auto=compress&w=600'},
+
+  // BBQ — EXACT 14 ITEMS FROM MENU IMAGE ONLY (باربی کیو)
+  {id:15, cat:'bbq', lbl:'BBQ', name:'Nassu Special Arabi Pan', price:350,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:16, cat:'bbq', lbl:'BBQ', name:'Tikka Pan',               price:350,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:17, cat:'bbq', lbl:'BBQ', name:'Bihari Tikka Pan',        price:350,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:18, cat:'bbq', lbl:'BBQ', name:'Green Tikka Pan',         price:350,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:19, cat:'bbq', lbl:'BBQ', name:'Nassu Special Malai Boti',price:200,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:20, cat:'bbq', lbl:'BBQ', name:'Tikka Boti',              price:160,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:21, cat:'bbq', lbl:'BBQ', name:'Green Tikka Boti',        price:180,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:22, cat:'bbq', lbl:'BBQ', name:'Bihari Boti',             price:180,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:23, cat:'bbq', lbl:'BBQ', name:'Shashlik Boti',           price:180,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:24, cat:'bbq', lbl:'BBQ', name:'Gilafi Tikka',            price:380,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:25, cat:'bbq', lbl:'BBQ', name:'Nassu Special Kabab',     price:230,
+   img:'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'},
+  {id:26, cat:'bbq', lbl:'BBQ', name:'Chicken Kabab',           price:150,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:27, cat:'bbq', lbl:'BBQ', name:'Reshmi Kabab',            price:200,
+   img:'https://images.pexels.com/photos/410648/pexels-photo-410648.jpeg?auto=compress&w=600'},
+  {id:28, cat:'bbq', lbl:'BBQ', name:'Beef Kabab',              price:200,
+   img:'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'},
+
+  // MEAT DISHES (گوشت کا کھانا)
+  {id:29, cat:'meat', lbl:'Meat', name:'Desi Murgh Karahi',        price:2600,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:30, cat:'meat', lbl:'Meat', name:'Mutton Karahi',            price:3000,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:31, cat:'meat', lbl:'Meat', name:'Mutton Karahi White',      price:3300,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:32, cat:'meat', lbl:'Meat', name:'Beef Karahi',              price:1900,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:33, cat:'meat', lbl:'Meat', name:'Beef Karahi White',        price:2200,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:34, cat:'meat', lbl:'Meat', name:'Chicken Karahi',           price:1300,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:35, cat:'meat', lbl:'Meat', name:'Chicken Karahi White',     price:1700,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:36, cat:'meat', lbl:'Meat', name:'Mutton Plate',             price:400,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:37, cat:'meat', lbl:'Meat', name:'Mutton Khana',             price:520,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:38, cat:'meat', lbl:'Meat', name:'Mutton Qeema',             price:400,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:39, cat:'meat', lbl:'Meat', name:'Mutton Qeema Khana',       price:520,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+  {id:40, cat:'meat', lbl:'Meat', name:'Chicken Koftay',           price:240,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:41, cat:'meat', lbl:'Meat', name:'Chicken Koftay Khana',     price:360,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:42, cat:'meat', lbl:'Meat', name:'Chicken Qorma',            price:220,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:43, cat:'meat', lbl:'Meat', name:'Chicken Qorma Khana',      price:340,
+   img:'https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&w=600'},
+  {id:44, cat:'meat', lbl:'Meat', name:'Patar Qorma',              price:300,
+   img:'https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg?auto=compress&w=600'},
+
+  // SPECIAL RICE (اسپیشل رائس)
+  {id:45, cat:'rice', lbl:'Rice', name:'Special Rice — Half Plate',   price:500,
+   img:'https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&w=600'},
+  {id:46, cat:'rice', lbl:'Rice', name:'Special Rice — Full Plate',   price:1000,
+   img:'https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&w=600'},
+  {id:47, cat:'rice', lbl:'Rice', name:'Chinese Rice — Half Plate',   price:380,
+   img:'https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&w=600'},
+  {id:48, cat:'rice', lbl:'Rice', name:'Chinese Rice — Full Plate',   price:750,
+   img:'https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&w=600'},
+];
+
+let cart = [];
+
+// RENDER
+function renderMenu(cat) {
+  const list = cat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === cat);
+  document.getElementById('menuGrid').innerHTML = list.map(item => `
+    <div class="food-card">
+      <div class="card-img-wrap">
+        <img src="${item.img}" alt="${item.name}" loading="lazy"
+          onerror="this.src='https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600'" />
+        <span class="cat-badge">${item.lbl}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${item.name}</div>
+        <div class="card-price">Rs. ${item.price.toLocaleString()} <sub>/serving</sub></div>
+        <button class="add-btn" onclick="addItem(${item.id})">+ Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filter(cat, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+// CART
+function addItem(id) {
+  const item = ITEMS.find(i => i.id === id);
+  const ex = cart.find(c => c.id === id);
+  ex ? ex.qty++ : cart.push({...item, qty:1});
+  refresh();
+  openCart();
+}
+
+function changeQty(id, d) {
+  const idx = cart.findIndex(c => c.id === id);
+  if(idx < 0) return;
+  cart[idx].qty += d;
+  if(cart[idx].qty <= 0) cart.splice(idx, 1);
+  refresh();
+}
+
+function refresh() {
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = total.toLocaleString();
+  const el = document.getElementById('drawerItems');
+  if(!cart.length) {
+    el.innerHTML = `<div class="empty-msg"><span class="e-ico">🍽️</span><p>Your cart is empty.<br>Add items from the menu above.</p></div>`;
+    return;
+  }
+  el.innerHTML = cart.map(c => `
+    <div class="cart-row">
+      <div class="cart-row-name">${c.name}</div>
+      <div class="qty-box">
+        <button class="q-btn" onclick="changeQty(${c.id},-1)">−</button>
+        <span class="q-num">${c.qty}</span>
+        <button class="q-btn" onclick="changeQty(${c.id},1)">+</button>
+      </div>
+      <div class="cart-row-price">Rs. ${(c.price*c.qty).toLocaleString()}</div>
+    </div>
+  `).join('');
+}
+
+function openCart(e) { if(e) e.preventDefault(); document.getElementById('overlay').classList.add('show'); document.getElementById('cartDrawer').classList.add('show'); }
+function closeCart() { document.getElementById('overlay').classList.remove('show'); document.getElementById('cartDrawer').classList.remove('show'); }
+
+// ORDER
+function openOrderModal() {
+  if(!cart.length) { alert('Please add items to your cart first!'); return; }
+  closeCart();
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('orderSum').innerHTML = `
+    <h4>Order Summary</h4>
+    ${cart.map(c => `<div class="sum-row"><span>${c.name} × ${c.qty}</span><span>Rs. ${(c.price*c.qty).toLocaleString()}</span></div>`).join('')}
+    <div class="sum-total"><span>Total</span><span>Rs. ${total.toLocaleString()}</span></div>
+  `;
+  document.getElementById('orderModal').classList.add('show');
+}
+
+function closeOrderModal() { document.getElementById('orderModal').classList.remove('show'); }
+
+function submitOrder() {
+  const name    = document.getElementById('cName').value.trim();
+  const phone   = document.getElementById('cPhone').value.trim();
+  const address = document.getElementById('cAddress').value.trim();
+  const payment = document.getElementById('cPayment').value;
+  const notes   = document.getElementById('cNotes').value.trim();
+  if(!name || !phone || !address) { alert('Please fill in Name, Phone Number, and Delivery Address.'); return; }
+
+  const orderId = 'NH-' + Date.now().toString().slice(-6);
+  const total   = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const payMap  = {cash:'Cash on Delivery', easypaisa:'EasyPaisa', jazzcash:'JazzCash'};
+
+  const orderData = {
+    orderId, name, phone, address,
+    payment: payMap[payment],
+    notes,
+    items: cart.map(c => ({name:c.name, qty:c.qty, price:c.price, subtotal:c.price*c.qty})),
+    total,
+    placedAt: new Date().toLocaleString(),
+    status: 'pending'
+  };
+
+  // Save to Firebase (admin dekh sake)
+  if(window._db) {
+    window._addDoc(window._col(window._db, "orders"), orderData).catch(console.error);
+  }
+  // Local backup
+  adminOrders.push(orderData);
+  localStorage.setItem('nassuOrders', JSON.stringify(adminOrders));
+
+  document.getElementById('modalInner').innerHTML = `
+    <div class="success-box">
+      <span class="s-ico">✅</span>
+      <h3>Order Placed!</h3>
+      <p>Your Order Number:</p>
+      <div class="oid">${orderId}</div>
+      <br>
+      <p>Thank you, <strong>${name}</strong>!</p>
+      <p>We received your order and will call you shortly at <strong>${phone}</strong>.</p>
+      <p>Estimated delivery: <strong>30–45 minutes</strong></p>
+      <p style="color:#ccc;font-size:0.76rem;margin-top:1rem">Total: Rs. ${total.toLocaleString()} &bull; ${payMap[payment]}</p>
+      <button class="done-btn" onclick="location.reload()">Back to Menu ✓</button>
+    </div>
+  `;
+  cart = [];
+  refresh();
+}
+
+// INIT
+renderMenu('all');
+</script>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="admPanel">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h2 class="admin-title">👨‍💼 Admin Dashboard</h2>
+      <button class="admin-btn-close" onclick="closeAdm()">✕</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTb(this, 'edProducts')">✏️ Edit Products</button>
+      <button class="admin-tab" onclick="switchTb(this, 'addProduct')">➕ Add Product</button>
+      <button class="admin-tab" onclick="switchTb(this, 'viewOrds')">📋 View Orders</button>
+      <button class="admin-tab" onclick="switchTb(this, 'stats')">📊 Stats</button>
+      <button class="admin-tab" onclick="switchTb(this, 'deals')">🏷️ Deals</button>
+      <button onclick="forceSyncToFirebase()" style="padding:10px 20px;border:2px solid #27ae60;border-radius:6px;background:#27ae60;color:white;font-weight:700;cursor:pointer;font-size:0.85rem;">🔄 Firebase Sync</button>
+    </div>
+    <div id="syncStatus" style="display:none;padding:10px 14px;border-radius:8px;margin-bottom:1rem;font-weight:600;font-size:0.85rem;"></div>
+
+    <!-- ADD PRODUCT -->
+    <div id="addProduct" class="admin-sec">
+      <div style="background:#fff8f2;border:2px solid #e67e22;border-radius:12px;padding:1.5rem;margin-bottom:2rem;">
+        <h3 style="color:#e67e22;margin-bottom:1.2rem;">➕ Naya Product Add Karein</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
+          <div>
+            <div class="prod-label">Product Name *</div>
+            <input type="text" id="newName" class="prod-input" placeholder="e.g. Chicken Biryani">
+          </div>
+          <div>
+            <div class="prod-label">Price (Rs.) *</div>
+            <input type="number" id="newPrice" class="prod-input" placeholder="e.g. 350">
+          </div>
+          <div>
+            <div class="prod-label">Category *</div>
+            <select id="newCat" class="prod-input">
+              <option value="">-- Select Category --</option>
+              <option value="breakfast">Breakfast</option>
+              <option value="veg">Veg Food</option>
+              <option value="bbq">BBQ</option>
+              <option value="meat">Meat Dishes</option>
+              <option value="rice">Special Rice</option>
+            </select>
+          </div>
+          <div>
+            <div class="prod-label">Image Upload (optional)</div>
+            <input type="file" id="newImgFile" class="prod-input" accept="image/*" onchange="previewNewImg(this)" style="padding:5px;">
+            <img id="newImgPreview" style="width:100%;height:130px;object-fit:cover;border-radius:6px;margin-top:0.5rem;display:none;" alt="Preview">
+          </div>
+          <div style="grid-column:1/-1;">
+            <div class="prod-label">Ya Image URL paste karein (optional)</div>
+            <input type="text" id="newImgUrl" class="prod-input" placeholder="https://...">
+          </div>
+        </div>
+        <br>
+        <button onclick="addNewProduct()" style="background:#27ae60;color:white;border:none;padding:10px 28px;border-radius:6px;font-weight:700;font-size:0.9rem;cursor:pointer;">✅ Product Add Karein</button>
+      </div>
+    </div>
+
+    <!-- EDIT PRODUCTS -->
+    <div id="edProducts" class="admin-sec show">
+      <h3 style="margin-bottom:1rem;">Click image to upload • Edit fields to change • Changes save instantly</h3>
+      <div class="products-grid" id="editGrid"></div>
+    </div>
+
+    <!-- VIEW ORDERS -->
+    <div id="viewOrds" class="admin-sec">
+      <h3 style="margin-bottom:1rem;">Customer Orders</h3>
+      <div class="orders-box" id="ordersList"></div>
+      <div id="noOrds" class="no-orders"><p style="font-size:2rem;">📭</p><p>No orders yet</p></div>
+    </div>
+
+    <!-- STATS -->
+    <div id="stats" class="admin-sec">
+      <div class="stats-cards">
+        <div class="stat-card" style="background:linear-gradient(135deg,#ff9a56,#ff7e5f);">
+          <div class="stat-num" id="statPd">0</div>
+          <div class="stat-lbl">Total Products</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+          <div class="stat-num" id="statOd">0</div>
+          <div class="stat-lbl">Total Orders</div>
+        </div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+          <div class="stat-num" id="statRv">Rs. 0</div>
+          <div class="stat-lbl">Revenue</div>
+        </div>
+      <!-- DEALS SECTION -->
+      <div id="deals" class="admin-sec">
+        <h3 style="margin-bottom:1.5rem;color:#e67e22;">🏷️ Manage Deals</h3>
+        <div style="background:#f9f9f9;border-radius:10px;padding:1.5rem;margin-bottom:2rem;border:1px solid #eee;">
+          <h4 style="margin-bottom:1rem;">✨ Nai Deal Add Karo</h4>
+          <div style="display:grid;gap:1rem;">
+            <div>
+              <div class="prod-label">Item Select Karo</div>
+              <select class="prod-input" id="dealItemSelect"><option value="">-- Item chuniye --</option></select>
+            </div>
+            <div>
+              <div class="prod-label">Deal Label (khud likhein)</div>
+              <input type="text" class="prod-input" id="dealLabel" placeholder="e.g. Kal Tak Special, Aaj Ka Deal...">
+            </div>
+            <div>
+              <div class="prod-label">Deal Price (Rs.)</div>
+              <input type="number" class="prod-input" id="dealPrice" placeholder="e.g. 80">
+            </div>
+            <button onclick="addDeal()" style="background:#e67e22;color:white;border:none;padding:12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:1rem;">➕ Deal Add Karo</button>
+          </div>
+        </div>
+        <h4 style="margin-bottom:1rem;">Active Deals</h4>
+        <div id="dealsList"><p id="noDeals" style="color:#999;text-align:center;padding:2rem;">Koi deal nahi abhi</p></div>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ADMIN FUNCTIONS
+let adminOrders = [];
+
+function openAdm() {
+  const saved = localStorage.getItem('nassuOrders');
+  if(saved) adminOrders = JSON.parse(saved);
+  document.getElementById('admPanel').classList.add('show');
+}
+
+function closeAdm() {
+  document.getElementById('admPanel').classList.remove('show');
+}
+
+function switchTb(btn, tab) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-sec').forEach(c => c.classList.remove('show'));
+  btn.classList.add('active');
+  document.getElementById(tab).classList.add('show');
+  if(tab === 'viewOrds') renderOrdersList();
+  if(tab === 'stats') updateStatistics();
+  if(tab === 'deals') { populateDealItems(); initDealsListener(); }
+}
+
+function previewNewImg(input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const prev = document.getElementById('newImgPreview');
+    prev.src = e.target.result;
+    prev.classList.add('show');
+  };
+  reader.readAsDataURL(file);
+}
+
+function addNewProduct() {
+  const name  = document.getElementById('newName').value.trim();
+  const price = parseInt(document.getElementById('newPrice').value);
+  const cat   = document.getElementById('newCat').value;
+  const urlInput = document.getElementById('newImgUrl').value.trim();
+  const preview = document.getElementById('newImgPreview');
+
+  if(!name)  { alert('Product ka naam zaroor likhein!'); return; }
+  if(!price || price <= 0) { alert('Sahi price likhein!'); return; }
+  if(!cat)   { alert('Category zaroor select karein!'); return; }
+
+  const catLabels = {breakfast:'Breakfast', veg:'Veg', bbq:'BBQ', meat:'Meat', rice:'Rice'};
+  const defaultImg = 'https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=600';
+
+  let imgSrc = defaultImg;
+  if(preview.classList.contains('show') && preview.src) imgSrc = preview.src;
+  else if(urlInput) imgSrc = urlInput;
+
+  const newId = ITEMS.length ? Math.max(...ITEMS.map(i => i.id)) + 1 : 1;
+  const newItem = { id: newId, cat, lbl: catLabels[cat], name, price, img: imgSrc };
+  ITEMS.push(newItem);
+  localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+
+  // Save to Firebase
+  if(window._db) {
+    window._addDoc(window._col(window._db, "menuItems"), newItem).catch(console.error);
+  }
+
+  renderMenu('all');
+
+  // Reset form
+  document.getElementById('newName').value = '';
+  document.getElementById('newPrice').value = '';
+  document.getElementById('newCat').value = '';
+  document.getElementById('newImgUrl').value = '';
+  document.getElementById('newImgFile').value = '';
+  preview.src = '';
+  preview.classList.remove('show');
+
+  alert('✅ "' + name + '" menu mein add ho gaya!');
+  updateStatistics();
+}
+
+function renderEditProducts() {
+  const grid = document.getElementById('editGrid');
+  grid.innerHTML = ITEMS.map(item => `
+    <div class="prod-card">
+      <img src="${item.img}" alt="${item.name}" class="prod-img" id="imgPrev_${item.id}" style="border-radius:6px;">
+      <div class="prod-label">📸 Image URL</div>
+      <div style="display:flex;gap:6px;margin-bottom:0.8rem;">
+        <input type="text" class="prod-input" style="margin:0;flex:1;" id="imgUrl_${item.id}" placeholder="https://... URL yahan paste karo" value="${item.img}">
+        <button onclick="saveImgUrl(${item.id})" style="background:#27ae60;color:white;border:none;padding:6px 12px;border-radius:4px;font-weight:700;cursor:pointer;white-space:nowrap;">💾 Save</button>
+      </div>
+      <input type="file" id="fi${item.id}" accept="image/*" style="display:none;" onchange="upImg(${item.id}, this)">
+      
+      <div class="prod-label">Product Name</div>
+      <input type="text" class="prod-input" value="${item.name}" onchange="updItem(${item.id}, 'name', this.value)">
+      
+      <div class="prod-label">Price (Rs.)</div>
+      <input type="number" class="prod-input" value="${item.price}" onchange="updItem(${item.id}, 'price', parseInt(this.value))">
+      
+      <div class="prod-label">Category</div>
+      <select class="prod-input" onchange="updItem(${item.id}, 'cat', this.value)">
+        <option value="breakfast" ${item.cat === 'breakfast' ? 'selected' : ''}>Breakfast</option>
+        <option value="veg" ${item.cat === 'veg' ? 'selected' : ''}>Veg Food</option>
+        <option value="bbq" ${item.cat === 'bbq' ? 'selected' : ''}>BBQ</option>
+        <option value="meat" ${item.cat === 'meat' ? 'selected' : ''}>Meat Dishes</option>
+        <option value="rice" ${item.cat === 'rice' ? 'selected' : ''}>Special Rice</option>
+      </select>
+      
+      <div class="prod-btns">
+        <button class="btn-del" onclick="delItem(${item.id})">🗑️ Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function pickImgOLD(id) {
+  document.getElementById('fi' + id).click();
+}
+
+function upImgOLD(id, input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    updItem(id, 'img', e.target.result);
+    renderEditProducts();
+  };
+  reader.readAsDataURL(file);
+}
+
+function pickImg(id) {
+  const url = prompt("📸 Image URL paste karo (Google se copy karo):");
+  if(url && url.trim()) {
+    updItem(id, "img", url.trim(), true);
+    renderEditProducts();
+  }
+}
+
+function updItem(id, field, value, showConfirm) {
+  const item = ITEMS.find(i => i.id === id);
+  if(item) {
+    item[field] = value;
+    localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+    // Sync to Firebase
+    if(window._db && item._fid) {
+      const ref = window._doc(window._db, "menuItems", item._fid);
+      window._setDoc(ref, { [field]: value }, { merge: true })
+        .then(() => {
+          if(showConfirm) alert("✅ Image Firebase mein save ho gayi! Ab refresh karo.");
+        })
+        .catch(err => {
+          console.error(err);
+          alert("⚠️ Firebase save fail hua: " + err.message);
+        });
+    } else if(showConfirm) {
+      if(!window._db) alert("⚠️ Firebase abhi connect nahi hua. Thodi der baad try karo.");
+      else if(!item._fid) alert("⚠️ Item ka Firebase ID nahi mila (_fid missing). Page reload karo phir try karo.");
+    }
+    renderMenu('all');
+  }
+}
+
+function delItem(id) {
+  if(confirm('Delete this product?')) {
+    const item = ITEMS.find(i => i.id === id);
+    ITEMS = ITEMS.filter(i => i.id !== id);
+    localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+    // Delete from Firebase
+    if(window._db && item && item._fid) {
+      window._deleteDoc(window._doc(window._db, "menuItems", item._fid)).catch(console.error);
+    }
+    renderMenu('all');
+    renderEditProducts();
+  }
+}
+
+function renderOrdersList() {
+  const list = document.getElementById('ordersList');
+  const none = document.getElementById('noOrds');
+  
+  if(!adminOrders.length) {
+    list.style.display = 'none';
+    none.style.display = 'block';
+    return;
+  }
+  
+  list.style.display = 'block';
+  none.style.display = 'none';
+  
+  list.innerHTML = adminOrders.map((o, idx) => `
+    <div class="order-item">
+      <div class="order-id-status">
+        <div class="order-num">${o.orderId}</div>
+        <div class="order-stat stat-${o.status}">${o.status}</div>
+      </div>
+      
+      <div class="order-info">
+        <div class="info-box"><div class="info-lbl">Customer</div><div class="info-val">${o.name}</div></div>
+        <div class="info-box"><div class="info-lbl">Phone</div><div class="info-val">${o.phone}</div></div>
+        <div class="info-box"><div class="info-lbl">Address</div><div class="info-val">${o.address}</div></div>
+        <div class="info-box"><div class="info-lbl">Payment</div><div class="info-val">${o.payment}</div></div>
+      </div>
+      
+      <div class="order-items-list">
+        ${o.items.map(it => `<div class="item-line"><span>${it.name}</span><span>×${it.qty}</span><span>Rs. ${it.subtotal.toLocaleString()}</span></div>`).join('')}
+        <div style="border-top:2px solid #f0f0f0; margin-top:0.5rem; padding-top:0.5rem; font-weight:700;">Total: Rs. ${o.total.toLocaleString()}</div>
+      </div>
+      
+      <div class="order-acts">
+        ${o.status === 'pending' ? `<button class="act-btn btn-conf" onclick="updStat(${idx}, 'confirmed')">✓ Confirm</button>` : ''}
+        ${o.status !== 'delivered' && o.status !== 'cancelled' ? `<button class="act-btn btn-delv" onclick="updStat(${idx}, 'delivered')">🚚 Delivered</button>` : ''}
+        ${o.status !== 'cancelled' ? `<button class="act-btn btn-canc" onclick="updStat(${idx}, 'cancelled')">✕ Cancel</button>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updStat(idx, status) {
+  const order = adminOrders[idx];
+  adminOrders[idx].status = status;
+  localStorage.setItem('nassuOrders', JSON.stringify(adminOrders));
+  // Update in Firebase
+  if(window._db && order._id) {
+    const ref = window._doc(window._db, "orders", order._id);
+    window._setDoc(ref, { status }, { merge: true }).catch(console.error);
+  }
+  renderOrdersList();
+}
+
+function updateStatistics() {
+  const cats = new Set(ITEMS.map(i => i.cat)).size;
+  const revenue = adminOrders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + o.total, 0);
+  document.getElementById('statPd').textContent = ITEMS.length;
+  document.getElementById('statOd').textContent = adminOrders.length;
+  document.getElementById('statRv').textContent = 'Rs. ' + revenue.toLocaleString();
+}
+
+// submitOrder is defined above - Firebase save handled there
+
+// LOAD ITEMS AND ORDERS FROM STORAGE (only as fallback if Firebase not yet loaded)
+function loadFromStorage() {
+  const savedItems = localStorage.getItem('nassuItems');
+  if(savedItems) {
+    const parsed = JSON.parse(savedItems);
+    // Only use localStorage if items don't have _fid (i.e. Firebase hasn't loaded yet)
+    if(!ITEMS.some(i => i._fid)) ITEMS = parsed;
+  }
+  const savedOrders = localStorage.getItem('nassuOrders');
+  if(savedOrders && !adminOrders.length) adminOrders = JSON.parse(savedOrders);
+}
+
+loadFromStorage();
+
+function forceSyncToFirebase() {
+  const status = document.getElementById('syncStatus');
+  if(!window._db) {
+    status.style.display = 'block';
+    status.style.background = '#f8d7da';
+    status.style.color = '#721c24';
+    status.innerHTML = '❌ Firebase connect nahi hua. Internet check karo ya page refresh karo.';
+    return;
+  }
+  status.style.display = 'block';
+  status.style.background = '#fff3cd';
+  status.style.color = '#856404';
+  status.innerHTML = '⏳ Sync ho raha hai... Please wait';
+
+  let done = 0;
+  const total = ITEMS.length;
+  
+  ITEMS.forEach(item => {
+    const data = { id: item.id, cat: item.cat, lbl: item.lbl, name: item.name, price: item.price, img: item.img };
+    if(item._fid) {
+      // Update existing
+      const ref = window._doc(window._db, "menuItems", item._fid);
+      window._setDoc(ref, data, { merge: true })
+        .then(() => { done++; checkDone(); })
+        .catch(err => { done++; checkDone(); console.error(err); });
+    } else {
+      // Create new
+      window._addDoc(window._col(window._db, "menuItems"), data)
+        .then(docRef => {
+          item._fid = docRef.id;
+          done++;
+          checkDone();
+        })
+        .catch(err => { done++; checkDone(); console.error(err); });
+    }
+  });
+
+  function checkDone() {
+    status.innerHTML = '⏳ Sync ho raha hai... ' + done + '/' + total;
+    if(done >= total) {
+      status.style.background = '#d4edda';
+      status.style.color = '#155724';
+      status.innerHTML = '✅ Sab ' + total + ' items Firebase mein save ho gaye! Ab image URL daal sakte ho.';
+      localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+    }
+  }
+}
+
+
+function saveImgUrl(id) {
+  const input = document.getElementById('imgUrl_' + id);
+  const url = input ? input.value.trim() : '';
+  if(!url) { alert('URL daalo pehle!'); return; }
+  
+  const item = ITEMS.find(i => i.id === id);
+  if(!item) return;
+  
+  // Update preview immediately
+  const preview = document.getElementById('imgPrev_' + id);
+  if(preview) preview.src = url;
+  
+  item.img = url;
+  localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+  
+  if(window._db && item._fid) {
+    const ref = window._doc(window._db, "menuItems", item._fid);
+    window._setDoc(ref, { img: url }, { merge: true })
+      .then(() => {
+        input.style.border = '2px solid #27ae60';
+        setTimeout(() => { input.style.border = ''; }, 2000);
+        renderMenu('all');
+      })
+      .catch(err => {
+        alert('❌ Save fail: ' + err.message);
+      });
+  } else if(!item._fid) {
+    alert('⚠️ Pehle "🔄 Firebase Sync" button dabao, phir try karo.');
+  } else {
+    alert('⚠️ Firebase connect nahi hua.');
+  }
+}
+
+
+function upImg(id, input) {
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const item = ITEMS.find(i => i.id === id);
+    if(!item) return;
+    item.img = e.target.result;
+    const preview = document.getElementById('imgPrev_' + id);
+    if(preview) preview.src = e.target.result;
+    const urlInput = document.getElementById('imgUrl_' + id);
+    if(urlInput) urlInput.value = e.target.result;
+    localStorage.setItem('nassuItems', JSON.stringify(ITEMS));
+    renderMenu('all');
+  };
+  reader.readAsDataURL(file);
+}
+
+
+// ── DEALS FUNCTIONS ──
+function populateDealItems() {
+  const sel = document.getElementById('dealItemSelect');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">-- Item chuniye --</option>';
+  ITEMS.forEach(item => {
+    sel.innerHTML += `<option value="${item.id}">${item.name} (Rs. ${item.price})</option>`;
+  });
+}
+
+function addDeal() {
+  const itemId = parseInt(document.getElementById('dealItemSelect').value);
+  const label = document.getElementById('dealLabel').value.trim();
+  const price = parseInt(document.getElementById('dealPrice').value);
+  
+  if(!itemId) { alert('Item select karo!'); return; }
+  if(!label) { alert('Deal label likhein!'); return; }
+  if(!price) { alert('Deal price daalo!'); return; }
+  
+  const item = ITEMS.find(i => i.id === itemId);
+  if(!item) return;
+  
+  const deal = {
+    itemId, label, price,
+    name: item.name,
+    img: item.img,
+    originalPrice: item.price,
+    createdAt: new Date().toLocaleString()
+  };
+  
+  if(window._db) {
+    window._addDoc(window._col(window._db, "deals"), deal)
+      .then(() => {
+        document.getElementById('dealLabel').value = '';
+        document.getElementById('dealPrice').value = '';
+        document.getElementById('dealItemSelect').value = '';
+        alert('✅ Deal add ho gayi!');
+      })
+      .catch(err => alert('❌ Error: ' + err.message));
+  }
+}
+
+function removeDeal(dealId) {
+  if(!confirm('Yeh deal hatana chahte ho?')) return;
+  if(window._db && window._deleteDoc && window._doc) {
+    window._deleteDoc(window._doc(window._db, "deals", dealId))
+      .then(() => alert('✅ Deal hata di!'))
+      .catch(err => alert('❌ Error: ' + err.message));
+  }
+}
+
+function renderDeals(deals) {
+  const list = document.getElementById('dealsList');
+  const none = document.getElementById('noDeals');
+  if(!list) return;
+  
+  if(!deals || !deals.length) {
+    list.innerHTML = '<p id="noDeals" style="color:#999;text-align:center;padding:2rem;">Koi deal nahi abhi</p>';
+    return;
+  }
+  
+  list.innerHTML = deals.map(d => `
+    <div style="display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid #eee;border-radius:10px;padding:1rem;">
+      <img src="${d.img}" style="width:70px;height:70px;object-fit:cover;border-radius:8px;" onerror="this.src='https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&w=200'">
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:1rem;">${d.name}</div>
+        <div style="color:#e67e22;font-weight:600;">${d.label}</div>
+        <div style="color:#27ae60;font-weight:700;">Rs. ${d.price} <span style="color:#999;text-decoration:line-through;font-size:0.85rem;">Rs. ${d.originalPrice}</span></div>
+      </div>
+      <button onclick="removeDeal('${d._id}')" style="background:#e74c3c;color:white;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700;">🗑️ Hatao</button>
+    </div>
+  `).join('');
+}
+
+// Listen for deals in Firebase
+function initDealsListener() {
+  if(window._db) {
+    window._onSnapshot(window._col(window._db, "deals"), (snapshot) => {
+      const deals = snapshot.docs.map(d => ({ _id: d.id, ...d.data() }));
+      renderDeals(deals);
+    });
+  }
+}
+
+</script>
